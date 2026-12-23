@@ -85,9 +85,9 @@ def run():
     
     kint = convert_rate_units(kint=kint, units=args.time)
     
-    kint[['kforw', 'kback']].round(6)
+    kint[['kforw', 'kback']] = kint[['kforw', 'kback']].astype(float)
     
-    kint.to_csv(out_file)
+    kint.to_csv(out_file, float_format='%.6g')
     
 if __name__ == "__main__":
     run()
