@@ -59,7 +59,7 @@ Arrhenius = lambda T, T_ref, Ea : np.exp(-Ea * (1/T - 1/T_ref) / R)
 def get_temperature_factors(T, T_ref=293):
     
     Ea_A = 14000 # cal/mol
-    Ea_B = 17000 # cal/mol
+    Ea_B =  3000 # cal/mol - corrected
     Ea_W = 19000 # cal/mol
     
     fTA = Arrhenius(T, T_ref, Ea_A)
@@ -93,7 +93,6 @@ def get_kref(T, ref='PDLA'):
     # Temperature dependence
     
     kref *= get_temperature_factors(T, T_ref=293)
-    kref = kref.round(6)
     
     # Adjust to the selected reference
     
